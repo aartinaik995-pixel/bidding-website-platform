@@ -10,9 +10,16 @@ import { RecentBidsFeed } from "@/components/recent-bids";
 import { getLeaderboardData } from "@/lib/listings.functions";
 import { feePercentLabel, formatMoney, PLATFORM } from "@/lib/platform";
 import { useLiveRefresh } from "@/lib/use-live-refresh";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/leaderboard")({
-  head: () => ({ meta: [{ title: "Live leaderboard · BidMySite" }] }),
+  head: () =>
+    pageHead({
+      title: "Live leaderboard · BidMySite",
+      description:
+        "See the live BidMySite website leaderboard. Websites are ranked by the total of their verified bids. Bidding is not open yet.",
+      path: "/leaderboard",
+    }),
   loader: () => getLeaderboardData(),
   component: LeaderboardPage,
 });
@@ -128,6 +135,12 @@ function LeaderboardPage() {
               </li>
               <li>Refunded or failed payments never affect rankings.</li>
             </ul>
+            <Link
+              to="/submit-website"
+              className="mt-4 inline-block font-medium text-primary hover:underline"
+            >
+              How to submit your website
+            </Link>
           </div>
         </aside>
       </div>

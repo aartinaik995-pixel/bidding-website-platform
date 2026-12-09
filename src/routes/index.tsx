@@ -19,15 +19,34 @@ import { RecentBidsFeed } from "@/components/recent-bids";
 import { getHomeData } from "@/lib/listings.functions";
 import { feePercentLabel, formatMoney, PLATFORM } from "@/lib/platform";
 import { useLiveRefresh } from "@/lib/use-live-refresh";
+import {
+  organizationJsonLd,
+  pageHead,
+  websiteJsonLd,
+} from "@/lib/seo";
+
+const homeTitle = "Submit Your Website to a Public Leaderboard | BidMySite";
+const homeDescription = `Submit your website to a public leaderboard. Rankings use verified paid bids only, with a ${formatMoney(PLATFORM.minBidCents)} minimum bid and a ${feePercentLabel()} platform fee. Bidding is not open yet.`;
+const homeHead = pageHead({
+  title: homeTitle,
+  description: homeDescription,
+  path: "/",
+});
 
 export const Route = createFileRoute("/")({
   loader: () => getHomeData({ data: { limit: PLATFORM.spotlightSize } }),
   head: () => ({
     meta: [
+      ...homeHead.meta,
       {
         name: "google-site-verification",
         content: "Pg2JdQ7tDUjRbuGi9VpDEU0s6_hwWTAD7unITIHdgCo",
       },
+    ],
+    links: homeHead.links,
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(websiteJsonLd) },
+      { type: "application/ld+json", children: JSON.stringify(organizationJsonLd) },
     ],
   }),
   component: Home,
@@ -107,10 +126,10 @@ function Home() {
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-lg text-muted-foreground">
-              BidMySite is a public leaderboard for websites. Submit yours to
-              get a public listing page. Bidding is not open yet: it starts only
-              after a payment provider is connected and its payments are
-              verified.
+              BidMySite is a public website leaderboard and directory. Submit your
+              website to get its own listing page, ranked by verified bids.
+              Bidding is not open yet: it starts only after a payment provider
+              is connected and its payments are verified.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-12 px-6 text-base">
@@ -198,6 +217,19 @@ function Home() {
               </li>
             ))}
           </ol>
+          <div className="mt-10 flex flex-col gap-4 border-t pt-6 md:flex-row md:items-center md:justify-between">
+            <p className="max-w-2xl text-muted-foreground">
+              Website promotion and visibility on BidMySite come from a public
+              listing page on a ranked directory. We do not promise traffic,
+              search rankings or sales.
+            </p>
+            <Link
+              to="/submit-website"
+              className="font-semibold text-primary hover:underline"
+            >
+              Read the submission guide
+            </Link>
+          </div>
         </div>
       </section>
 
