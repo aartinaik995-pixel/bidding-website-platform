@@ -18,6 +18,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as SubmitRouteImport } from './routes/submit'
+import { Route as SubmitWebsiteRouteImport } from './routes/submit-website'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiPaypalCancelRouteImport } from './routes/api.paypal-cancel'
 import { Route as ApiPaypalReturnRouteImport } from './routes/api.paypal-return'
@@ -70,6 +71,11 @@ const SubmitRoute = SubmitRouteImport.update({
   path: '/submit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubmitWebsiteRoute = SubmitWebsiteRouteImport.update({
+  id: '/submit-website',
+  path: '/submit-website',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/submit': typeof SubmitRoute
+  '/submit-website': typeof SubmitWebsiteRoute
   '/terms': typeof TermsRoute
   '/api/paypal-cancel': typeof ApiPaypalCancelRoute
   '/api/paypal-return': typeof ApiPaypalReturnRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/submit': typeof SubmitRoute
+  '/submit-website': typeof SubmitWebsiteRoute
   '/terms': typeof TermsRoute
   '/api/paypal-cancel': typeof ApiPaypalCancelRoute
   '/api/paypal-return': typeof ApiPaypalReturnRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/submit': typeof SubmitRoute
+  '/submit-website': typeof SubmitWebsiteRoute
   '/terms': typeof TermsRoute
   '/api/paypal-cancel': typeof ApiPaypalCancelRoute
   '/api/paypal-return': typeof ApiPaypalReturnRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refund-policy'
     | '/submit'
+    | '/submit-website'
     | '/terms'
     | '/api/paypal-cancel'
     | '/api/paypal-return'
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refund-policy'
     | '/submit'
+    | '/submit-website'
     | '/terms'
     | '/api/paypal-cancel'
     | '/api/paypal-return'
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refund-policy'
     | '/submit'
+    | '/submit-website'
     | '/terms'
     | '/api/paypal-cancel'
     | '/api/paypal-return'
@@ -217,6 +229,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   SubmitRoute: typeof SubmitRoute
+  SubmitWebsiteRoute: typeof SubmitWebsiteRoute
   TermsRoute: typeof TermsRoute
   ApiPaypalCancelRoute: typeof ApiPaypalCancelRoute
   ApiPaypalReturnRoute: typeof ApiPaypalReturnRoute
@@ -290,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubmitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/submit-website': {
+      id: '/submit-website'
+      path: '/submit-website'
+      fullPath: '/submit-website'
+      preLoaderRoute: typeof SubmitWebsiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -345,6 +365,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   SubmitRoute: SubmitRoute,
+  SubmitWebsiteRoute: SubmitWebsiteRoute,
   TermsRoute: TermsRoute,
   ApiPaypalCancelRoute: ApiPaypalCancelRoute,
   ApiPaypalReturnRoute: ApiPaypalReturnRoute,
