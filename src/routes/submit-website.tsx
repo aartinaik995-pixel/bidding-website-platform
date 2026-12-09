@@ -71,7 +71,10 @@ function SubmitWebsitePage() {
       <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-12">
           <section aria-labelledby="how-to-submit">
-            <h2 id="how-to-submit" className="text-2xl font-extrabold sm:text-3xl">
+            <h2
+              id="how-to-submit"
+              className="text-2xl font-extrabold sm:text-3xl"
+            >
               How to submit your website
             </h2>
             <ol className="mt-5 list-decimal space-y-3 pl-6 text-muted-foreground">

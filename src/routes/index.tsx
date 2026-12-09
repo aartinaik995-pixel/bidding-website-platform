@@ -19,11 +19,7 @@ import { RecentBidsFeed } from "@/components/recent-bids";
 import { getHomeData } from "@/lib/listings.functions";
 import { feePercentLabel, formatMoney, PLATFORM } from "@/lib/platform";
 import { useLiveRefresh } from "@/lib/use-live-refresh";
-import {
-  organizationJsonLd,
-  pageHead,
-  websiteJsonLd,
-} from "@/lib/seo";
+import { organizationJsonLd, pageHead, websiteJsonLd } from "@/lib/seo";
 
 const homeTitle = "Submit Your Website to a Public Leaderboard | BidMySite";
 const homeDescription = `Submit your website to a public leaderboard. Rankings use verified paid bids only, with a ${formatMoney(PLATFORM.minBidCents)} minimum bid and a ${feePercentLabel()} platform fee. Bidding is not open yet.`;
@@ -46,7 +42,10 @@ export const Route = createFileRoute("/")({
     links: homeHead.links,
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(websiteJsonLd) },
-      { type: "application/ld+json", children: JSON.stringify(organizationJsonLd) },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(organizationJsonLd),
+      },
     ],
   }),
   component: Home,
@@ -126,8 +125,8 @@ function Home() {
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-lg text-muted-foreground">
-              BidMySite is a public website leaderboard and directory. Submit your
-              website to get its own listing page, ranked by verified bids.
+              BidMySite is a public website leaderboard and directory. Submit
+              your website to get its own listing page, ranked by verified bids.
               Bidding is not open yet: it starts only after a payment provider
               is connected and its payments are verified.
             </p>
