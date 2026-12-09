@@ -13,9 +13,15 @@ import {
   formatMoney,
   PLATFORM,
 } from "@/lib/platform";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/how-it-works")({
-  head: () => ({ meta: [{ title: "How it works · BidMySite" }] }),
+  head: () =>
+    pageHead({
+      title: "How it works · BidMySite",
+      description: `How BidMySite works: ranking by verified bids, a ${formatMoney(PLATFORM.minBidCents)} minimum bid and a ${feePercentLabel()} platform fee. Bidding is not open yet.`,
+      path: "/how-it-works",
+    }),
   component: HowItWorksPage,
 });
 
@@ -110,6 +116,12 @@ function HowItWorksPage() {
           <Button asChild className="mt-5 w-full">
             <Link to="/submit">Submit your website</Link>
           </Button>
+          <Link
+            to="/submit-website"
+            className="mt-4 block text-center text-sm font-medium text-primary hover:underline"
+          >
+            Read the full submission guide
+          </Link>
         </aside>
       </div>
     </div>
